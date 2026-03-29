@@ -672,234 +672,171 @@ void main() {
 }
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
-  // This widget is the root of your application.
+  
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       debugShowCheckedModeBanner: false,
-       //title: 'Flutter Demo',
-      /* theme: ThemeData(
-        primarySwatch: Colors.blue,
-      ),*/
-      home:  MyHomePage(title: 'Accueil',),
+      title: 'Nyimbo Sa Mungu Sa Kihunde',
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
+        useMaterial3: true,
+      ),
+      home: const MainScreen(),
     );
   }
 }
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
-  final String title;
+
+class MainScreen extends StatefulWidget {
+  const MainScreen({super.key});
+
   @override
-  // Fruit? _fruit= Fruit.apple;
-  State<MyHomePage> createState() => _MyHomePageState();
+  State<MainScreen> createState() => _MainScreenState();
 }
-//enum reponse { OUI, NON, RIEN }
-class _MyHomePageState extends State<MyHomePage> {
-Widget imagecarousel = Container(
-  //height: 400,
-  child:
-  CarouselSlider(
-    options: CarouselOptions(
-      autoPlay: true,
-      autoPlayInterval: const Duration(seconds: 4),
-      autoPlayAnimationDuration: const Duration(milliseconds: 500),
-      viewportFraction: 1.0,
-    ),
-    items: const [
-      'images/slide1.jpeg',
-      'images/slide2.jpeg',
-      'images/slide3.jpeg',
-      'images/slide4.jpeg',
-      'images/slide5.jpeg',
-      'images/slide6.jpeg',
-      'images/slide7.jpg',
-      'images/slide8.jpeg',
-    ].map((path) {
-      return Image.asset(path, fit: BoxFit.cover, width: double.infinity);
-    }).toList(growable: false),
-  ),
-);
+
+class _MainScreenState extends State<MainScreen> {
+  int _currentIndex = 0;
+
+  final List<Widget> _pages = const [
+    HomeView(),
+    liste(),
+    about(),
+  ];
+
+  void _onItemTapped(int index) {
+    setState(() {
+      _currentIndex = index;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    //Appelation de la fonction
-   // options:
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: Scaffold(
-          appBar: AppBar(
-            titleTextStyle: const TextStyle(fontSize: 20, color: Colors.white, fontWeight: FontWeight.bold),
-            //leading: IconButton(onPressed: (){}, icon: const Icon(Icons.menu, color: Colors.white,)),
-            actions: <Widget>[
-              IconButton(onPressed: (){}, icon: const Icon(Icons.share, color: Colors.white,))
-
-          ],
-          centerTitle: false,
-          backgroundColor: Colors.blue,
-            title: const Text('Accueil'),
+    return Scaffold(
+      body: IndexedStack(
+        index: _currentIndex,
+        children: _pages,
+      ),
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _currentIndex,
+        onTap: _onItemTapped,
+        selectedItemColor: Theme.of(context).colorScheme.primary,
+        unselectedItemColor: Colors.grey,
+        items: const [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home),
+            label: 'Accueil',
           ),
-      drawer: Drawer(
-      elevation: 5,
-      semanticLabel: 'Good',
-      shadowColor: Colors.cyan,
-      //shape: ShapeDecoration.,
-      surfaceTintColor: Colors.yellow,
-      child: ListView(
-        padding: EdgeInsets.zero,
-        children:  [
-          DrawerHeader(decoration: const BoxDecoration(color: Colors.blueGrey) ,child:
-          Column(
-            children: [
-              SizedBox(
-                child: SizedBox(
-                  height: 100,
-                  width: 250,
-                  child:
-                      const Text('"Nitakushukuru katika kusanyiko kubwa; Nitaku sifu kati ya watu wengi"', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),),
-                ),
-              ),
-              const SizedBox(width: 50,),
-              const Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  Text('Zaburi 35:18', style: TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w300),),
-                ],
-              ),
-            ],
-          )
+          BottomNavigationBarItem(
+            icon: Icon(Icons.list_alt_sharp),
+            label: 'Chants',
           ),
-          ListTile(
-            textColor: Colors.blueGrey,
-            iconColor: Colors.blueGrey,
-            leading: const Icon(Icons.home),
-            title: const Text('Accueil'),
-            selectedColor: Colors.blue,
-            onTap: ()=> Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context)=>const MyHomePage(title: 'Accueil')) ),
-          ),
-          const Divider(height: 2, color: Colors.black87,),
-          ListTile(
-            textColor: Colors.blueGrey,
-            iconColor: Colors.blueGrey,
-            leading: const Icon(Icons.list_alt_sharp),
-            title: const Text('Chansons'),
-           onTap:()=> Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context)=>const liste()) ),
-            selectedColor: Colors.blue,
-          ),
-          const Divider(height: 2, color: Colors.black87,),
-          ListTile(
-            textColor: Colors.blueGrey,
-            iconColor: Colors.blueGrey,
-            leading: const Icon(Icons.info),
-            title: const Text('A propos'),
-            selectedColor: Colors.blue,
-            selectedTileColor:Colors.blue,
-            onTap: ()=> Navigator.of(context).push(MaterialPageRoute(builder: (BuildContext context)=>const about()) ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.info),
+            label: 'À propos',
           ),
         ],
       ),
-      ),
-          //Coding NavigationBar
-          body:  ListView(
-            children: [
-              SizedBox(
-                height: 400,
-                width: 400,
-                child: imagecarousel,
-              ),
-              const SizedBox(height: 10,),
-              Container(
-                alignment: Alignment.center,
-                child:  const Text('"Kureba Ongo Nina amaala', style: TextStyle(color: Colors.black, fontSize: 23, fontWeight: FontWeight.bold, fontStyle: FontStyle.italic, letterSpacing: 4, wordSpacing: 3,),),
-              ),
-              Container(
-                alignment: Alignment.center,
-                child:  const Text('moshe  amenikolera binwa', style: TextStyle(color: Colors.black, fontSize: 23, fontWeight: FontWeight.bold, fontStyle: FontStyle.italic, letterSpacing: 4, wordSpacing: 3,),),
-              ),
-              Container(
-                alignment: Alignment.center,
-                child:  const Text('binene. Aretsina liwe ye', style: TextStyle(color: Colors.black, fontSize: 23, fontWeight: FontWeight.bold, fontStyle: FontStyle.italic, letterSpacing: 4, wordSpacing: 3,),),
-              ),
-              Container(
-                alignment: Alignment.center,
-                child:  const Text('Ongo Akomire."', style: TextStyle(color: Colors.black, fontSize: 23, fontWeight: FontWeight.bold, fontStyle: FontStyle.italic, letterSpacing: 4, wordSpacing: 3,),),
-              ),
-              Container(
-                alignment: Alignment.center,
-                height: 40,
-                width: 40,
-                child:
-                const Text('Luka 1:49', style: TextStyle(color: Colors.black45, fontSize: 18, fontWeight: FontWeight.bold, fontStyle: FontStyle.italic, letterSpacing: 4, wordSpacing: 3,),),
-              ),
-              const SizedBox(height: 30,),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Container(
-                    height: 40,
-                    width: 40,
-                    decoration: const BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Colors.red, ),
-                  ),
-                  const SizedBox(width: 30,),
-                  Container(
-                    height: 35,
-                    width: 35,
-                    decoration: const BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Colors.blue,
-                    ),
-                  ),
-                  const SizedBox(width: 30,),
-                  Container(
-                    height: 30,
-                    width: 30,
-                    decoration: const BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Colors.brown,
-                    ),
-                  ),
-                  const SizedBox(width: 30,),
-                  Container(
-                    height: 25,
-                    width: 25,
-                    decoration: const BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Colors.deepPurple,
-                    ),
-                  ),
-                  const SizedBox(width: 30,),
-                  Container(
-                    height: 30,
-                    width: 30,
-                    decoration: const BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Colors.brown,
-                    ),
-                  ),
-                  const SizedBox(width: 30,),
-                  Container(
-                    height: 35,
-                    width: 35,
-                    decoration: const BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Colors.blue,
-                    ),
-                  ),
-                  const SizedBox(width: 30,),
-                  Container(
-                    height: 40,
-                    width: 40,
-                    decoration: const BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Colors.red,
-                    ),
-                  ),
-                ],
-              ),
+    );
+  }
+}
 
-            ],
-          )
-          )
-                    );
+class HomeView extends StatelessWidget {
+  const HomeView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Accueil'),
+        backgroundColor: Theme.of(context).colorScheme.primary,
+        foregroundColor: Colors.white,
+        actions: [
+          IconButton(
+            onPressed: () {},
+            icon: const Icon(Icons.share, color: Colors.white),
+          ),
+        ],
+      ),
+      body: Column(
+        children: [
+          // Le carousel occupe environ 40% de la hauteur de l'écran pour une lecture plus aérée
+          SizedBox(
+            height: size.height * 0.40,
+            width: double.infinity,
+            child: CarouselSlider(
+              options: CarouselOptions(
+                height: size.height * 0.40,
+                autoPlay: true,
+                autoPlayInterval: const Duration(seconds: 4),
+                autoPlayAnimationDuration: const Duration(milliseconds: 800),
+                viewportFraction: 1.0,
+                enlargeCenterPage: false,
+              ),
+              items: const [
+                'images/slide1.jpeg',
+                'images/slide2.jpeg',
+                'images/slide3.jpeg',
+                'images/slide4.jpeg',
+                'images/slide5.jpeg',
+                'images/slide6.jpeg',
+                'images/slide7.jpg',
+                'images/slide8.jpeg',
+              ].map((path) {
+                return Image.asset(path, fit: BoxFit.cover, width: double.infinity);
+              }).toList(growable: false),
+            ),
+          ),
+          
+          // La citation est proprement centrée dans l'espace restant
+          Expanded(
+            child: Center(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+                child: Card(
+                  elevation: 4,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  color: Theme.of(context).colorScheme.surfaceVariant,
+                  child: Padding(
+                    padding: const EdgeInsets.all(24.0),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(Icons.format_quote, size: 40, color: Colors.blueGrey),
+                        const SizedBox(height: 10),
+                        const Text(
+                          '"Kureba Ongo Nina amaala moshe amenikolera binwa binene.\nAretsina liwe ye Ongo Akomire."',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: Colors.black87,
+                            fontSize: 20,
+                            fontWeight: FontWeight.w600,
+                            fontStyle: FontStyle.italic,
+                            height: 1.5,
+                          ),
+                        ),
+                        const SizedBox(height: 20),
+                        Text(
+                          'Luka 1:49',
+                          style: TextStyle(
+                            color: Colors.blueGrey,
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }
 class about extends StatelessWidget {
@@ -970,7 +907,7 @@ class about extends StatelessWidget {
                     children: [
                       SizedBox(
                         width: 410,//MediaQuery.of(context).size.width,
-                        height: 165,
+                        height: 195,
                         child:  const Text('Cette Application a été conçue dans l’objectif d’aider tout(e) chrétien(e) qui comprend et parle la dialecte KIHUNDE ; à chanter, louer et glorifier Dieu à travers ces cantiques et cela à tout moment et partout où il peut se trouver grâce à son téléphone portable.', style: TextStyle(fontWeight: FontWeight.w300, fontSize: 20,  wordSpacing: 6),),
                       ),
                     ],
