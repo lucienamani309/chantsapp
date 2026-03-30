@@ -840,120 +840,118 @@ class HomeView extends StatelessWidget {
   }
 }
 class about extends StatelessWidget {
-  //final Animal info;
-  const about({super.key, });
+  const about({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-          title: const Text('A propos'),
-          titleTextStyle: const TextStyle(fontSize: 20, color: Colors.white, fontWeight: FontWeight.bold),
-          //leading: IconButton(onPressed: (){}, icon: Icon(Icons.menu, color: Colors.black,)),
-          actions: const <Widget>[
-            //IconButton(onPressed: (){}, icon: const Icon(Icons.search)),
-          ]),
-      //IconButton(onPressed: (){}, icon: Icon(Icons.search, color: Colors.black,))
-      body://Padding(padding: EdgeInsets.all(5),
-      SingleChildScrollView(
-        child: Column(
-          //mainAxisAlignment: MainAxisAlignment.center,
-          children:  [
-            const SizedBox(height: 30,),
-            Container(padding: const EdgeInsets.only(left: 20, right: 20),
-              child: SizedBox(
-                width: 470,
-                height: 40,
-                child: Row(
-                  children: [
-                    Column(
-                      children: [
-                        SizedBox(
-                          height: 25,
-                          width: 25,),
-                      ],
+        title: const Text('À propos'),
+        backgroundColor: Theme.of(context).colorScheme.primary,
+        foregroundColor: Colors.white,
+      ),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(24.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              const SizedBox(height: 20),
+              // Icône de l'application
+              Icon(
+                Icons.library_music_rounded,
+                size: 80,
+                color: Theme.of(context).colorScheme.primary,
+              ),
+              const SizedBox(height: 20),
+              
+              // Titre de l'application
+              Text(
+                'Nyimbo Sa Mungu Sa Kihunde',
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: Theme.of(context).colorScheme.onSurface,
                     ),
-                    const SizedBox(width: 10,),
-                    Column(
-                      children: [
-                        SizedBox(
-                          width: 410,//MediaQuery.of(context).size.width,
-                          height: 40,
-                          child:  const Text('Nyimbo Sa Mungu Sa Kihunde', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20, wordSpacing: 6),),
-                        ),
-                      ],
-                    ),
-                  ],
+              ),
+              const SizedBox(height: 30),
+              
+              // Container de description avec texte responsive
+              Container(
+                padding: const EdgeInsets.all(24),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.primary.withOpacity(0.05),
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: const Text(
+                  'Cette application a été conçue dans l’objectif d’aider tout(e) chrétien(ne) qui comprend et parle le dialecte KIHUNDE ; à chanter, louer et glorifier Dieu à travers ces cantiques, et cela à tout moment et partout où il peut se trouver grâce à son téléphone portable.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 16,
+                    height: 1.5,
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(height: 10,),
-            SizedBox(
-              width: 470,
-              height: 165,
-              child:
+              const SizedBox(height: 40),
+              
+              // Section Contact
+              const Divider(),
+              const SizedBox(height: 20),
+              const Text(
+                'Contactez-nous',
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 20),
+              
+              // Bloc Téléphone
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Column(
-                    children: [
-                      SizedBox(
-                        height: 25,
-                        width: 25,),
-                    ],
-                  ),
-                  const SizedBox(width: 10,),
-                  Column(
-                    children: [
-                      SizedBox(
-                        width: 410,//MediaQuery.of(context).size.width,
-                        height: 195,
-                        child:  const Text('Cette Application a été conçue dans l’objectif d’aider tout(e) chrétien(e) qui comprend et parle la dialecte KIHUNDE ; à chanter, louer et glorifier Dieu à travers ces cantiques et cela à tout moment et partout où il peut se trouver grâce à son téléphone portable.', style: TextStyle(fontWeight: FontWeight.w300, fontSize: 20,  wordSpacing: 6),),
-                      ),
-                    ],
+                  Icon(Icons.phone, color: Theme.of(context).colorScheme.primary),
+                  const SizedBox(width: 12),
+                  const Flexible(
+                    child: Text(
+                      '(+243) 977 442 618',
+                      style: TextStyle(fontSize: 16),
+                    ),
                   ),
                 ],
               ),
-            ),
-            const SizedBox(height: 10,),
-            SizedBox(
-              width: 470,
-              height: 100,
-              child:
+              const SizedBox(height: 12),
+              
+              // Bloc Email
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Column(
-                    children: [
-                      SizedBox(
-                        height: 25,
-                        width: 25,),
-                    ],
-                  ),
-                  const SizedBox(width: 10,),
-                  Column(
-                    children: [
-                      SizedBox(
-                        width: 410,//MediaQuery.of(context).size.width,
-                        height: 100,
-                        child:  const Text('Si vous voulez nous contacter retrouvez-nous sur : (+243) 977 442 618 ; E-mail : lucienamani309@gmail.com', style: TextStyle(fontWeight: FontWeight.w300, fontSize: 20,),),
-                      ),
-                    ],
+                  Icon(Icons.email, color: Theme.of(context).colorScheme.primary),
+                  const SizedBox(width: 12),
+                  const Flexible(
+                    child: Text(
+                      'lucienamani309@gmail.com',
+                      style: TextStyle(fontSize: 16),
+                    ),
                   ),
                 ],
               ),
-            ),
-            const SizedBox(width: 10,),
-            Column(
-              children:  [
-                SizedBox(
-                  width: 410,//MediaQuery.of(context).size.width,
-                  height: 100,
-                  child:  const Text('    Developed by AMANI BAIBIKA Lucien', style: TextStyle(fontWeight: FontWeight.normal, fontSize: 20, fontStyle: FontStyle.italic),),
+              
+              const SizedBox(height: 50),
+              
+              // Crédits
+              Text(
+                'Developed by AMANI BAIBIKA Lucien',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontStyle: FontStyle.italic,
+                  color: Theme.of(context).colorScheme.onSurface.withOpacity(0.6),
+                  fontSize: 14,
                 ),
-              ],
-            ),
-          ],
+              ),
+              const SizedBox(height: 20),
+            ],
+          ),
         ),
       ),
     );
